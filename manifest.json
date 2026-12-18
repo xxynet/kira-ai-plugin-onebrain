@@ -1,0 +1,10 @@
+{
+  "plugin_id": "kira-ai-plugin-onebrain",
+  "display_name": "OneBrain · Session links",
+  "description": "Copy incoming messages and sent AI replies into the recent context of linked sessions.",
+  "version": "0.5.0",
+  "author": "xxynet",
+  "repo": "https://github.com/xxynet/kira-ai-plugin-onebrain",
+  "tags": ["session"],
+  "locales": {"zh": {"display_name": "OneBrain · 会话绑定", "description": "将收到的消息和已发送的 AI 回复同步写入同组其他会话的近期上下文。"}}
+}

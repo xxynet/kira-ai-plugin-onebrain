@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneBrain</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="/plugin-bridge.js"></script>
+<script defer src="./i18n.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><rect x="3" y="9" width="17" height="14" rx="7" transform="rotate(-38 12 16)"/><rect x="12" y="9" width="17" height="14" rx="7" transform="rotate(-38 20 16)"/></svg>OneBrain</div>
+  <button id="refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg><span data-t="refresh"></span></button>
+</header>
+<section class="intro">
+  <div><h1 data-t="title"></h1><p data-t="desc"></p></div>
+  <svg class="graph" viewBox="0 0 300 115" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.4"><path d="M40 32C94 32 86 58 149 58S203 22 258 22M68 95C108 95 87 58 149 58S214 89 241 89"/><circle cx="149" cy="58" r="42" stroke-dasharray="3 5" opacity=".5"/><circle cx="149" cy="58" r="32" fill="var(--soft)"/>
+    <g fill="var(--card)"><circle cx="40" cy="32" r="17"/><circle cx="68" cy="95" r="12"/><circle cx="258" cy="22" r="13"/><circle cx="241" cy="89" r="20"/></g></g>
+    <g fill="currentColor"><circle cx="149" cy="58" r="23"/><circle cx="40" cy="32" r="6"/><circle cx="68" cy="95" r="4"/><circle cx="258" cy="22" r="5"/><circle cx="241" cy="89" r="8"/><circle cx="87" cy="44" r="3"/><circle cx="192" cy="50" r="3"/></g>
+    <path d="M137 55h23l-6-6m7 12h-23l6 6" stroke="var(--card)" stroke-width="2.5" stroke-linejoin="round"/>
+  </svg>
+</section>
+<details id="limits" hidden>
+  <summary>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+    <strong data-t="limitsTitle"></strong><small id="limitSummary"></small>
+  </summary>
+  <form id="limitForm">
+    <p data-t="limitHint"></p>
+    <label><span data-t="recordLimit"></span>
+      <input id="maxRecords" type="number" min="1" max="9007199254740991" step="1" required>
+    </label>
+    <label><span data-t="charLimit"></span>
+      <input id="maxChars" type="number" min="1" max="9007199254740991" step="1" required>
+    </label>
+    <button id="saveLimits" type="submit" data-t="saveLimits"></button>
+  </form>
+</details>
+<div id="notice" role="status"></div>
+<div class="layout" id="workspace" hidden>
+  <aside>
+    <h2><span data-t="groups"></span> <small id="count"></small></h2>
+    <button id="add"><span>＋</span><span data-t="add"></span></button>
+    <nav id="groups"></nav>
+    <p class="hint" data-t="hint"></p>
+  </aside>
+  <section class="editor">
+    <div class="form">
+      <label for="name" data-t="name"></label>
+      <input id="name" maxlength="48" data-placeholder="example" autocomplete="off">
+      <h2><span data-t="sessions"></span><small id="total"></small></h2>
+      <div class="tools">
+        <div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" data-placeholder="search"></div>
+        <div class="tabs"><button id="all" data-t="all"></button><button id="selected" data-t="selected"></button></div>
+      </div>
+    </div>
+    <div id="list"></div>
+    <div class="warning" id="warning" hidden data-t="warning"></div>
+    <footer><button id="remove" data-t="remove"></button><span id="status"></span><button id="save" data-t="save"></button></footer>
+  </section>
+</div>
+</main>
+</body>
+</html>

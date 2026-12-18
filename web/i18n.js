@@ -1,0 +1,30 @@
+const strings = {
+  limitsTitle:["同步上限","Sync limits"],
+  limitSummary:["每块 {n} 条 · {c} 字符","{n} records · {c} characters per block"],
+  limitHint:["所有绑定组共用。用户消息和 AI 回复各算一条，字符数包含来源和分隔符。新记录放不下时另开一个同步块，旧块由会话历史自动裁剪。单条超长时截短。修改上限不影响已有记录。","Applies to all groups. Each message or AI reply counts once. Characters include sources and separators. A record that does not fit starts a new block. Session history retention removes old blocks. Oversized individual records are truncated. Changing limits leaves existing records intact."],
+  recordLimit:["每块最多记录数","Records per block"],
+  charLimit:["每块最多字符数","Characters per block"],
+  saveLimits:["保存上限","Save limits"],
+  limitsSaved:["同步上限已更新","Sync limits updated"],
+  invalidLimits:["两项上限都必须是正整数。","Both limits must be positive integers."],
+  accept:["确认","Confirm"],cancel:["取消","Cancel"],
+  title: ["会话绑定","Session links"],
+  desc: ["同组会话共享收到的消息和已发送的 AI 回复，每条副本均标明来源。","Incoming messages and sent AI replies are copied into the recent context of other sessions in the group, with their source."],
+  refresh:["刷新","Refresh"],groups:["绑定组","Groups"],add:["新建绑定组","New group"],
+  hint:["每个会话只能加入一个组。同步双向生效，不向平台发送消息。解绑后已写入的副本仍会保留。","Each session can belong to one group. Sync works both ways without sending messages to platforms. Unlinking keeps previous copies."],
+  name:["绑定组名称","Group name"],example:["例如：我的常用会话","e.g. My conversations"],
+  sessions:["选择会话","Sessions"],search:["搜索会话名称、适配器或 SID","Search name, adapter or SID"],
+  all:["全部","All"],selected:["已选","Selected"],remove:["解散绑定组","Delete group"],save:["保存绑定","Save links"],
+  warning:["包含群聊。私聊内容也可能被 AI 在群聊回复中引用，请确认共享范围。","Includes group chat. AI replies in the group could reveal private messages. Check the selection."],
+  empty:["暂无可绑定的会话，请先在 KiraAI 中聊天后刷新。","Chat in KiraAI first, then refresh to see sessions."],
+  none:["没有匹配的会话","No matching sessions"], dm:["私聊","Direct"],gm:["群聊","Group"],
+  minimum:["请至少选择两个会话","Select at least two sessions"],nameError:["请填写不重复的组名","Enter a unique group name"],
+  invalid:["会话已失效或重复绑定，请刷新后调整。","A session is unavailable or already linked. Refresh and review the groups."],
+  conflict:["设置已在其他页面更改，请刷新后重试。","Settings changed in another window. Refresh and try again."],
+  discard:["放弃尚未保存的修改？","Discard unsaved changes?"],confirm:["解散这个绑定组？已写入的副本会保留。","Delete this group? Existing copies will remain."],
+  privacy:["所选会话将双向共享新消息和 AI 回复，AI 可能在回复中引用其他会话的内容。确认保存？","New messages and AI replies will be shared in both directions. AI replies may quote other sessions. Save?"],
+  draft:["新绑定组","New group"],loading:["正在加载会话…","Loading sessions…"],saving:["保存中…","Saving…"],saved:["绑定已更新","Links updated"],
+  dirty:["未保存","Unsaved"],missing:["会话已删除","Deleted session"],error:["请求失败","Request failed"],linked:["已绑定","Linked"],amount:["已选 {n} 个","{n} selected"]
+};
+let lang = navigator.language.startsWith("zh") ? 0 : 1;
+const t = key => strings[key]?.[lang] ?? key;
